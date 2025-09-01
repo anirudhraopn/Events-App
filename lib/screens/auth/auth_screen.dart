@@ -1,0 +1,41 @@
+import 'package:event_gallery/bloc/auth/auth_bloc.dart';
+import 'package:event_gallery/bloc/auth/auth_states.dart';
+import 'package:event_gallery/screens/home/home_bnb.dart';
+import 'package:event_gallery/utils/app_images.dart';
+import 'package:event_gallery/utils/my_navigator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class AuthScreen extends StatelessWidget {
+  const AuthScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocListener<AuthBloc, AuthStates>(
+        listener: (context, state) {
+          if (state is GoogleAuthSuccess) {
+            MyNavigator.push(context, HomeBnb());
+          }
+        },
+        child: BlocBuilder<AuthBloc, AuthStates>(
+          builder: (context, state) {
+            if (state is Loading) {
+              return Center(child: CircularProgressIndicator.adaptive());
+            }
+
+            return Column(
+              children: [
+                ElevatedButton.icon(
+                  icon: Image.asset(AppImages.googleLogo),
+                  onPressed: () {},
+                  label: Text('Continue with Google'),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
