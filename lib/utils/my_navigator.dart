@@ -11,4 +11,15 @@ class MyNavigator {
       MaterialPageRoute(builder: (context) => screen),
     );
   }
+
+  static Future<T?> pushAndRemoveUntil<T extends Object?>(
+    BuildContext context,
+    Widget screen,
+  ) async {
+    return Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => screen),
+      (route) => false,
+    );
+  }
 }

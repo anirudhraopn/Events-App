@@ -1,9 +1,11 @@
 import 'package:event_gallery/bloc/auth/auth_bloc.dart';
+import 'package:event_gallery/bloc/auth/auth_events.dart';
 import 'package:event_gallery/bloc/auth/auth_states.dart';
 import 'package:event_gallery/screens/home/home_bnb.dart';
 import 'package:event_gallery/utils/app_images.dart';
 import 'package:event_gallery/utils/my_navigator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthScreen extends StatelessWidget {
@@ -24,14 +26,20 @@ class AuthScreen extends StatelessWidget {
               return Center(child: CircularProgressIndicator.adaptive());
             }
 
-            return Column(
-              children: [
-                ElevatedButton.icon(
-                  icon: Image.asset(AppImages.googleLogo),
-                  onPressed: () {},
-                  label: Text('Continue with Google'),
-                ),
-              ],
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  ElevatedButton.icon(
+                    icon: Image.asset(AppImages.googleLogo),
+                    onPressed: () {
+                      context.read<AuthBloc>().add(GoogleSignIn());
+                    },
+                    label: Text('Continue with Google'),
+                  ),
+                ],
+              ),
             );
           },
         ),

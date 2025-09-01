@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_bloc: ^9.1.1
   bloc: ^9.0.0
+  dio: ^5.9.0
+  get_it: ^8.2.0
 
 dev_dependencies:
   flutter_test:
@@ -78,7 +80,7 @@ flutter:
   fonts:
     - family: CustomIcons
       fonts:
-        - asset: fonts/Schyler-Regular.ttf
+        - asset: assets/fonts/CustomIcons.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
