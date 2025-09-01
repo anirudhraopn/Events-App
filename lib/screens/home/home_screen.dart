@@ -26,8 +26,10 @@ class HomeScreen extends StatelessWidget {
               return Center(child: CircularProgressIndicator.adaptive());
             }
             final stateNew = state as EventsReady;
-            return ListView.builder(
+            return ListView.separated(
+              padding: const EdgeInsets.all(8),
               itemCount: state.events.length,
+              separatorBuilder: (context, index) => SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final event = stateNew.events[index];
                 return InkWell(
@@ -39,19 +41,27 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         AspectRatio(
                           aspectRatio: 2,
-                          child: SizedBox(
-                            child: Image.network(
-                              event.imageUrl,
-                              fit: BoxFit.cover,
-                              loadingBuilder:
-                                  (context, child, loadingProgress) {
-                                    if (loadingProgress
-                                            ?.cumulativeBytesLoaded ==
-                                        loadingProgress?.expectedTotalBytes) {
-                                      return child;
-                                    }
-                                    return Icon(Icons.image);
-                                  },
+                          child: Card(
+                            margin: EdgeInsets.all(0),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            elevation: 5,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.network(
+                                event.imageUrl,
+                                fit: BoxFit.cover,
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                      if (loadingProgress
+                                              ?.cumulativeBytesLoaded ==
+                                          loadingProgress?.expectedTotalBytes) {
+                                        return child;
+                                      }
+                                      return Icon(Icons.image);
+                                    },
+                              ),
                             ),
                           ),
                         ),
@@ -60,8 +70,17 @@ class HomeScreen extends StatelessWidget {
                           left: 0,
                           child: Container(
                             padding: const EdgeInsets.all(8),
-                            color: AppColors.primary,
-                            child: Text(event.name),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                            ),
+                            child: Text(
+                              event.name,
+                              style: TextStyle(color: AppColors.background),
+                            ),
                           ),
                         ),
                       ],
