@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:event_gallery/bloc/events/events_bloc.dart';
+import 'package:event_gallery/bloc/events/events_event.dart';
 import 'package:event_gallery/bloc/events/events_state.dart';
 import 'package:event_gallery/screens/events_gallery/events_gallery.dart';
 import 'package:event_gallery/utils/app_colors.dart';
@@ -16,7 +17,14 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('Events App')),
       body: BlocListener<EventsBloc, EventsState>(
-        listener: (context, state) {},
+        listener: (context, state) {
+          if (state is EventsError) {
+            UtilFunctions.showSnackBar(
+              context,
+              'Error: Failed to fetch events!',
+            );
+          }
+        },
 
         child: BlocBuilder<EventsBloc, EventsState>(
           buildWhen: (previous, current) {
@@ -27,6 +35,24 @@ class HomeScreen extends StatelessWidget {
               return Center(child: CircularProgressIndicator.adaptive());
             }
             final stateNew = state as EventsReady;
+
+            if (stateNew.events.isEmpty) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text('No Events Found!'),
+                    TextButton(
+                      onPressed: () {
+                        context.read<EventsBloc>().add(FetchEvent());
+                      },
+                      child: Text('Retry!'),
+                    ),
+                  ],
+                ),
+              );
+            }
             return ListView.separated(
               padding: const EdgeInsets.all(8),
               itemCount: state.events.length,

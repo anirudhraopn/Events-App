@@ -15,7 +15,7 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
     this.apiService, [
     super.initialState = const EventsReady(events: []),
   ]) {
-    on<FetchEvent>((event, emit) => _fetchEvents(event, emit));
+    on<FetchEvent>((event, emit) async => await _fetchEvents(event, emit));
   }
 
   final List<Event> _events = [];
@@ -30,6 +30,7 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
     );
     if (response == null || response.data is! List) {
       emit(EventsError());
+      emit(EventsReady(events: []));
       return;
     }
 

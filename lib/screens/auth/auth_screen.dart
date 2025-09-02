@@ -4,15 +4,12 @@ import 'package:event_gallery/bloc/auth/auth_states.dart';
 import 'package:event_gallery/screens/home/home_bnb.dart';
 import 'package:event_gallery/utils/app_images.dart';
 import 'package:event_gallery/utils/my_navigator.dart';
+import 'package:event_gallery/utils/util_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
-
-  showSnackBar(BuildContext context, String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +17,11 @@ class AuthScreen extends StatelessWidget {
       body: BlocListener<AuthBloc, AuthStates>(
         listener: (context, state) {
           if (state is GoogleAuthSuccess) {
-            showSnackBar(context, 'Welcome!');
+            UtilFunctions.showSnackBar(context, 'Welcome!');
             MyNavigator.push(context, HomeBnb());
           }
           if (state is GoogleAuthFailure) {
-            showSnackBar(context, 'Google sign in failed!');
+            UtilFunctions.showSnackBar(context, 'Google sign in failed!');
           }
         },
         child: BlocBuilder<AuthBloc, AuthStates>(

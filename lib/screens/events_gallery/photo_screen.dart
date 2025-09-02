@@ -123,36 +123,39 @@ class _PhotoScreenState extends State<PhotoScreen> {
                     right: 0,
                     child: Align(
                       alignment: Alignment.center,
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: isLiked ? AppColors.primary : null,
-                          border: Border.all(color: Colors.white),
-                        ),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(2000),
-                          radius: 200,
-
-                          onTap: () {
-                            context.read<GalleryBloc>().add(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(100),
+                        onTap: () {
+                          context.read<GalleryBloc>().add(
+                            isLiked
+                                ? UnlikeImage(
+                                    eventId: widget.eventId,
+                                    image: widget.imagesList[index],
+                                  )
+                                : LikeImage(
+                                    eventId: widget.eventId,
+                                    image: widget.imagesList[index],
+                                  ),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: isLiked ? AppColors.primary : null,
+                              border: Border.all(color: Colors.white),
+                            ),
+                            child: Icon(
                               isLiked
-                                  ? UnlikeImage(
-                                      eventId: widget.eventId,
-                                      image: widget.imagesList[index],
-                                    )
-                                  : LikeImage(
-                                      eventId: widget.eventId,
-                                      image: widget.imagesList[index],
-                                    ),
-                            );
-                          },
-                          child: Icon(
-                            isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
-                            size: 40,
-                            color: isLiked
-                                ? AppColors.background
-                                : Colors.white,
+                                  ? Icons.thumb_up
+                                  : Icons.thumb_up_outlined,
+                              size: 40,
+                              color: isLiked
+                                  ? AppColors.background
+                                  : Colors.white,
+                            ),
                           ),
                         ),
                       ),

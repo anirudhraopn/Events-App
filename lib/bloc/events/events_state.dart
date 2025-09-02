@@ -13,7 +13,3 @@ class EventsReady extends EventsState {
 
   const EventsReady({required this.events});
 }
-
-class EventLiked extends EventsState {}
-
-class EventUnliked extends EventsState {}
