@@ -40,6 +40,16 @@ class MyApp extends StatelessWidget {
             backgroundColor: AppColors.secondaryBackground,
           ),
           cardColor: AppColors.secondaryBackground,
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: AppColors.background,
+              padding: const EdgeInsets.all(16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadiusGeometry.circular(8),
+              ),
+            ),
+          ),
           brightness: Brightness.dark,
           appBarTheme: AppBarTheme(centerTitle: true),
         ),
