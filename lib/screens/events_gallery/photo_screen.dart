@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:event_gallery/bloc/gallery/gallery_bloc.dart';
 import 'package:event_gallery/bloc/gallery/gallery_event.dart';
 import 'package:event_gallery/bloc/gallery/gallery_state.dart';
 import 'package:event_gallery/utils/app_colors.dart';
+import 'package:event_gallery/utils/util_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -100,7 +102,19 @@ class _PhotoScreenState extends State<PhotoScreen> {
                 children: [
                   Center(
                     child: InteractiveViewer(
-                      child: Image.network(widget.imagesList[index]),
+                      child: CachedNetworkImage(
+                        imageUrl: UtilFunctions.removeDummyQuery(
+                          widget.imagesList[index],
+                        ),
+
+                        // fadeInDuration: Duration.zero,
+                        // fadeOutDuration: Duration.zero,
+                        imageBuilder: (context, imageProvider) => Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(image: imageProvider),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   Positioned(

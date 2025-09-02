@@ -38,11 +38,12 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
     final events = data.map((e) => Event.fromMap(e)).toList();
     final imageEvents = events.map((e) {
       final index = events.indexOf(e);
+      final imageurls = [...DummyData.eventImageUrls];
+      imageurls.shuffle();
       return Event(
         id: e.id,
         name: e.name,
-        imageUrl:
-            DummyData.eventImageUrls[index % DummyData.eventImageUrls.length],
+        imageUrl: imageurls[index % imageurls.length],
       );
     });
     _events.clear();

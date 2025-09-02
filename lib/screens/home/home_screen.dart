@@ -1,8 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:event_gallery/bloc/events/events_bloc.dart';
 import 'package:event_gallery/bloc/events/events_state.dart';
 import 'package:event_gallery/screens/events_gallery/events_gallery.dart';
 import 'package:event_gallery/utils/app_colors.dart';
 import 'package:event_gallery/utils/my_navigator.dart';
+import 'package:event_gallery/utils/util_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -48,18 +50,13 @@ class HomeScreen extends StatelessWidget {
                             elevation: 5,
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(8),
-                              child: Image.network(
-                                event.imageUrl,
+                              child: CachedNetworkImage(
+                                imageUrl: UtilFunctions.removeDummyQuery(
+                                  event.imageUrl,
+                                ),
                                 fit: BoxFit.cover,
-                                loadingBuilder:
-                                    (context, child, loadingProgress) {
-                                      if (loadingProgress
-                                              ?.cumulativeBytesLoaded ==
-                                          loadingProgress?.expectedTotalBytes) {
-                                        return child;
-                                      }
-                                      return Icon(Icons.image);
-                                    },
+                                placeholder: (context, url) =>
+                                    Icon(Icons.image),
                               ),
                             ),
                           ),
