@@ -3,14 +3,29 @@
 A new Flutter project.
 
 ## Getting Started
+Flutter Version : 3.32.8
 
-This project is a starting point for a Flutter application.
+## Setup
+### Flutter Clean & Get Packages
+```bash
+flutter clean
+flutter pub get
+```
 
-A few resources to get you started if this is your first Flutter project:
+### Run the App
+```bash
+flutter run --dart-define=MOCK_API_KEY=<API Key>
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### In VS Code
+Add this configuration in `.vscode/launch.json`:
+```jsonc
+"configurations": [
+    {
+        "name": "event_gallery",
+        "request": "launch",
+        "type": "dart",
+        "args": ["--dart-define=MOCK_API_KEY=<MOCKAPI.IO Api key>"]
+    }
+]
+```
