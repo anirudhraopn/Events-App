@@ -23,7 +23,7 @@ class EventsGallery extends StatelessWidget {
           child: GridView.builder(
             primary: true,
             gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 50,
+              maxCrossAxisExtent: 70,
               childAspectRatio: 1,
               mainAxisSpacing: 8,
               crossAxisSpacing: 8,

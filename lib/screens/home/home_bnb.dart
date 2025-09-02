@@ -51,33 +51,44 @@ class _HomeBnbState extends State<HomeBnb> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<int>(
-      valueListenable: bnbIndex,
-      builder: (context, index, _) => Scaffold(
-        body: pages[index],
-        bottomNavigationBar: BottomNavigationBar(
-          onTap: (value) {
-            bnbIndex.value = value;
-          },
-          currentIndex: index,
-          showUnselectedLabels: false,
-          selectedFontSize: 12,
-          selectedLabelStyle: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        final navState = navigatorKeys[bnbIndex.value].currentState;
+        if (!didPop && navState?.canPop() == true) {
+          navState?.pop();
+        }
+      },
+      child: ValueListenableBuilder<int>(
+        valueListenable: bnbIndex,
+        builder: (context, index, _) => Scaffold(
+          body: pages[index],
+          bottomNavigationBar: BottomNavigationBar(
+            onTap: (value) {
+              bnbIndex.value = value;
+            },
+            currentIndex: index,
+            showUnselectedLabels: false,
+            selectedFontSize: 12,
+            selectedLabelStyle: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+            items: [
+              BottomNavigationBarItem(
+                icon: Icon(CustomIcons.event),
+                activeIcon: activeBg(child: Icon(CustomIcons.event)),
+                label: 'EVENTS',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.account_circle_outlined),
+                activeIcon: activeBg(
+                  child: Icon(Icons.account_circle_outlined),
+                ),
+                label: 'ACCOUNT',
+              ),
+            ],
           ),
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(CustomIcons.event),
-              activeIcon: activeBg(child: Icon(CustomIcons.event)),
-              label: 'EVENTS',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.account_circle_outlined),
-              activeIcon: activeBg(child: Icon(Icons.account_circle_outlined)),
-              label: 'ACCOUNT',
-            ),
-          ],
         ),
       ),
     );

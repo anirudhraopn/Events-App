@@ -149,6 +149,7 @@ class _PhotoScreenState extends State<PhotoScreen> {
                           },
                           child: Icon(
                             isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                            size: 40,
                             color: isLiked
                                 ? AppColors.background
                                 : Colors.white,

@@ -10,16 +10,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
 
+  showSnackBar(BuildContext context, String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocListener<AuthBloc, AuthStates>(
         listener: (context, state) {
           if (state is GoogleAuthSuccess) {
+            showSnackBar(context, 'Welcome!');
             MyNavigator.push(context, HomeBnb());
+          }
+          if (state is GoogleAuthFailure) {
+            showSnackBar(context, 'Google sign in failed!');
           }
         },
         child: BlocBuilder<AuthBloc, AuthStates>(
+          buildWhen: (previous, current) =>
+              [Loading, Initial].contains(current.runtimeType),
           builder: (context, state) {
             if (state is Loading) {
               return Center(child: CircularProgressIndicator.adaptive());

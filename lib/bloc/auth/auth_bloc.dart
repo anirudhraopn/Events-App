@@ -22,7 +22,8 @@ class AuthBloc extends Bloc<AuthEvents, AuthStates> {
       emit(GoogleAuthSuccess());
     } catch (e, s) {
       AppErrorHandler.onError(e, s, '_googleSignIn');
-      // emit(GoogleAuthFailure());
+      emit(GoogleAuthFailure());
+      emit(Initial());
     }
   }
 }
