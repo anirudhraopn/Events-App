@@ -6,7 +6,6 @@ import 'package:event_gallery/utils/app_images.dart';
 import 'package:event_gallery/utils/my_navigator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});

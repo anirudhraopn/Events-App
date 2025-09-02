@@ -1,4 +1,3 @@
-import 'package:event_gallery/bloc/auth/auth_bloc.dart';
 import 'package:event_gallery/bloc/events/events_bloc.dart';
 import 'package:event_gallery/bloc/events/events_state.dart';
 import 'package:event_gallery/screens/events_gallery/events_gallery.dart';
