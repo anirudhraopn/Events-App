@@ -2,6 +2,15 @@
 
 A new Flutter project.
 
+
+## ✨ Highlights
+
+- 🏗 **Bloc State Management** for predictable and scalable app state  
+- 🧭 **Nested Navigation** implemented without external packages  
+- 🔐 **Secure API Key Handling** using `--dart-define`  
+- 🖼 **Slideshow Feature** in the **Photos** screen
+- ✅ **Widget Tests** for Like/Unlike image functionality  
+
 ## Getting Started
 Flutter Version : 3.32.8
 
