@@ -9,7 +9,7 @@ A new Flutter project.
 - 🧭 **Nested Navigation** implemented without external packages  
 - 🔐 **Secure API Key Handling** using `--dart-define`  
 - 🖼 **Slideshow Feature** in the **Photos** screen
-- ✅ **Widget Tests** for Like/Unlike image functionality  
+- ✅ **Widget Test** for Like/Unlike image functionality  
 
 ## Getting Started
 Flutter Version : 3.32.8
