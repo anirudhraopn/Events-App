@@ -1,4 +1,4 @@
-# event_gallery
+# Events App
 
 A new Flutter project.
 
