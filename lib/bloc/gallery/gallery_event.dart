@@ -9,9 +9,9 @@ class LikeImage extends GalleryEvent {
   LikeImage({required this.eventId, required this.image});
 }
 
-class UnikeImage extends GalleryEvent {
+class UnlikeImage extends GalleryEvent {
   final String eventId;
   final String image;
 
-  UnikeImage({required this.eventId, required this.image});
+  UnlikeImage({required this.eventId, required this.image});
 }

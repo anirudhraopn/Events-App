@@ -10,7 +10,7 @@ class GalleryBloc extends Bloc<GalleryEvent, GalleryState> {
     super.initialState = const ImagesReady(images: DummyData.eventImageUrls),
   ]) {
     on<LikeImage>(_likeImage);
-    on<UnikeImage>(_unlikeImage);
+    on<UnlikeImage>(_unlikeImage);
   }
 
   final List<String> _likedImages = [];
@@ -20,16 +20,16 @@ class GalleryBloc extends Bloc<GalleryEvent, GalleryState> {
   }
 
   String _getUrl(String id) {
-    return id.split('=').sublist(1).join();
+    return id.split('=').sublist(1).join('=');
   }
 
   FutureOr<void> _likeImage(LikeImage event, Emitter<GalleryState> emit) {
     _likedImages.add(_getId(event.eventId, event.image));
-    emit(LikeSuccessful(likedImages: _likedImages.map(_getUrl).toList()));
+    emit(LikeSuccessful(likedImages: _likedImages.toList()));
   }
 
-  FutureOr<void> _unlikeImage(UnikeImage event, Emitter<GalleryState> emit) {
+  FutureOr<void> _unlikeImage(UnlikeImage event, Emitter<GalleryState> emit) {
     _likedImages.remove(_getId(event.eventId, event.image));
-    emit(UnlikeSuccessful(likedImages: _likedImages.map(_getUrl).toList()));
+    emit(UnlikeSuccessful(likedImages: _likedImages.toList()));
   }
 }

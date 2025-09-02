@@ -26,7 +26,11 @@ class EventsGallery extends StatelessWidget {
             onTap: () {
               MyNavigator.push(
                 context,
-                PhotoScreen(imagesList: images, index: index),
+                PhotoScreen(
+                  imagesList: images,
+                  index: index,
+                  eventId: event.id,
+                ),
               );
             },
             child: GridTile(child: Image.network(images[index])),
