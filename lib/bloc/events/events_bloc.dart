@@ -7,7 +7,6 @@ import 'package:event_gallery/config/config.dart';
 import 'package:event_gallery/dummy_data/dummy_data.dart';
 import 'package:event_gallery/models/event.dart';
 import 'package:event_gallery/services/api_service.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class EventsBloc extends Bloc<EventsEvent, EventsState> {

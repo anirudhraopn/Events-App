@@ -19,10 +19,6 @@ class GalleryBloc extends Bloc<GalleryEvent, GalleryState> {
     return '$eventId=$url';
   }
 
-  String _getUrl(String id) {
-    return id.split('=').sublist(1).join('=');
-  }
-
   FutureOr<void> _likeImage(LikeImage event, Emitter<GalleryState> emit) {
     _likedImages.add(_getId(event.eventId, event.image));
     emit(LikeSuccessful(likedImages: _likedImages.toList()));
